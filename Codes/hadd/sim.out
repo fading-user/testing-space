@@ -1,0 +1,62 @@
+#! /nix/store/jf31pirv02qa375pcqgfx7rnbhb0260f-iverilog-12.0/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/nix/store/jf31pirv02qa375pcqgfx7rnbhb0260f-iverilog-12.0/lib/ivl/system.vpi";
+:vpi_module "/nix/store/jf31pirv02qa375pcqgfx7rnbhb0260f-iverilog-12.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/nix/store/jf31pirv02qa375pcqgfx7rnbhb0260f-iverilog-12.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/nix/store/jf31pirv02qa375pcqgfx7rnbhb0260f-iverilog-12.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/nix/store/jf31pirv02qa375pcqgfx7rnbhb0260f-iverilog-12.0/lib/ivl/va_math.vpi";
+S_0x36a516c0 .scope module, "hadd_tb" "hadd_tb" 2 3;
+ .timescale 0 0;
+v0x36a88ef0_0 .var "a", 0 0;
+v0x36a88fb0_0 .var "b", 0 0;
+v0x36a89050_0 .net "cy", 0 0, L_0x36a89350;  1 drivers
+v0x36a89120_0 .net "s", 0 0, L_0x36a891f0;  1 drivers
+S_0x36a3c4d0 .scope module, "dut" "hadd" 2 10, 3 1 0, S_0x36a516c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "s";
+    .port_info 3 /OUTPUT 1 "cy";
+L_0x36a891f0 .functor XOR 1, v0x36a88ef0_0, v0x36a88fb0_0, C4<0>, C4<0>;
+L_0x36a89350 .functor AND 1, v0x36a88ef0_0, v0x36a88fb0_0, C4<1>, C4<1>;
+v0x36a51230_0 .net "a", 0 0, v0x36a88ef0_0;  1 drivers
+v0x36a88c50_0 .net "b", 0 0, v0x36a88fb0_0;  1 drivers
+v0x36a88d10_0 .net "cy", 0 0, L_0x36a89350;  alias, 1 drivers
+v0x36a88db0_0 .net "s", 0 0, L_0x36a891f0;  alias, 1 drivers
+    .scope S_0x36a516c0;
+T_0 ;
+    %vpi_call 2 14 "$dumpfile", "res.vcd" {0 0 0};
+    %vpi_call 2 15 "$dumpvars", 32'sb00000000000000000000000000000001, S_0x36a516c0 {0 0 0};
+    %vpi_call 2 17 "$monitor", "t=%0t a=%b b=%b s=%b cy=%b", $time, v0x36a88ef0_0, v0x36a88fb0_0, v0x36a89120_0, v0x36a89050_0 {0 0 0};
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x36a88ef0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x36a88fb0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x36a88ef0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x36a88fb0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x36a88ef0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x36a88fb0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x36a88ef0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x36a88fb0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 25 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "hadd_tb.sv";
+    "./hadd.v";

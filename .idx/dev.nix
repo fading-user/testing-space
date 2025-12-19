@@ -16,7 +16,8 @@
     pkgs.verilator
     pkgs.yosys
     pkgs.ghdl
-    pkgs.xvfb-run
+    pkgs.xorg.xorgserver
+    # pkgs.xvfb-run
     # pkgs.nodejs_20
     # pkgs.nodePackages.nodemon
   ];
