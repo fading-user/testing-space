@@ -6,8 +6,17 @@
   # Use https://search.nixos.org/packages to find packages
   packages = [
     # pkgs.go
-    # pkgs.python311
-    # pkgs.python311Packages.pip
+    pkgs.python311
+    pkgs.python311Packages.pip
+    pkgs.tcl-8_6
+    pkgs.tk-8_6
+    pkgs.verilog
+    pkgs.gtkwave
+    pkgs.apt
+    pkgs.verilator
+    pkgs.yosys
+    pkgs.ghdl
+    pkgs.xvfb-run
     # pkgs.nodejs_20
     # pkgs.nodePackages.nodemon
   ];
